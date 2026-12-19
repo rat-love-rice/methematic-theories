@@ -1,0 +1,34 @@
+// P1017 进制转换（负进制）
+//余数修正原理
+//n=q*r+m    (范围:0<=m<|r| )  由于C++中m是负数，转换成n=(q+1)*r+(m-r);
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+char tab[] = "0123456789ABCDEFGHIJ";
+
+int main()
+{
+    int n, r;
+    cin >> n >> r;      
+    int t = n;
+    string s;
+    while (n != 0)
+    {
+        int m = n % r;
+        n /= r;
+        if (m < 0)          // 余数修正：加|r|，商+1
+        {
+            m -= r;
+            n++;
+        }
+        s += (m>=0 && m<=9)?('0'+m):('A'+m-10);
+    }
+    if (t == 0)
+    {
+        s = "0";
+    }
+    reverse(s.begin(), s.end());
+    cout << t << "=" << s << "(base" << r << ")";   // 官方格式无空格
+    return 0;
+}
